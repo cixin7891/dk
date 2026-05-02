@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小鑫4.0端口验证</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dark-bg': '#0a041a',
+                        'card-bg': '#120a2f',
+                        'neon-green': '#00ff9d',
+                        'neon-blue': '#00d4ff',
+                        'neon-purple': '#a855f7',
+                        'neon-pink': '#ec4899',
+                        'text-gray': '#cbd5e1',
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-glow {
+                text-shadow: 0 0 8px rgba(0, 255, 157, 0.8), 0 0 16px rgba(0, 212, 255, 0.6);
+            }
+            .border-glow {
+                box-shadow: 0 0 15px rgba(168, 85, 247, 0.6), 0 0 30px rgba(236, 72, 153, 0.4);
+            }
+            .text-gradient {
+                background: linear-gradient(90deg, #00d4ff, #00ff9d, #a855f7, #ec4899);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-size: 300% 300%;
+                animation: gradient-shift 4s ease infinite;
+            }
+            .btn-gradient {
+                background: linear-gradient(90deg, #00d4ff, #00ff9d, #a855f7, #ec4899);
+                background-size: 300% 300%;
+                animation: gradient-shift 4s ease infinite;
+            }
+        }
+
+        /* 彩色渐变动画 */
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* 粒子背景容器 */
+        #particles-js {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #0a041a 0%, #1a0a3a 50%, #0a042a 100%);
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+            overflow-x: hidden;
+        }
+
+        /* 脉冲动画 */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.1); }
+        }
+        .animate-pulse-slow {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        /* 卡片悬浮效果 */
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.5), 0 0 60px rgba(168, 85, 247, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <!-- 粒子背景容器 -->
+    <div id="particles-js"></div>
+
+    <!-- 主卡片 -->
+    <div class="w-full max-w-md bg-card-bg/90 backdrop-blur-md rounded-2xl overflow-hidden border border-neon-blue/50 border-glow card-hover transition-all duration-300 z-10">
+        <!-- 顶部状态栏 -->
+        <div class="p-6 border-b border-slate-700/50">
+            <div class="flex justify-between items-center mb-4">
+                <i class="fa-solid fa-magnifying-glass text-text-gray text-xl"></i>
+                <i class="fa-solid fa-rotate-right text-text-gray text-xl"></i>
+            </div>
+
+            <!-- 头像区域 -->
+            <div class="flex flex-col items-center">
+                <div class="relative w-28 h-28 rounded-full overflow-hidden border-2 border-neon-purple/80 border-glow mb-3">
+                    <img id="avatar-img" src="https://ftp.mioz.cn/test/2026/05/02/1777693755.JPG" alt="用户头像" class="w-full h-full object-cover">
+                </div>
+                <h1 id="title-text" class="text-gradient text-3xl font-bold">小鑫端口验证</h1>
+            </div>
+        </div>
+
+        <!-- 状态提示 -->
+        <div class="px-6 py-3 flex items-center gap-2 border-b border-slate-700/50">
+            <div class="w-3 h-3 rounded-full bg-neon-green animate-pulse-slow"></div>
+            <p id="status-text" class="text-neon-green text-lg font-medium text-glow">端口验证服务稳定运行中...</p>
+        </div>
+
+        <!-- 数据详情列表 -->
+        <div class="p-6 space-y-4">
+            <div class="flex justify-between items-center">
+                <span class="text-text-gray text-lg">验证项目</span>
+                <span class="text-white text-lg font-medium">QIUCI端口安全验证</span>
+            </div>
+            <div class="flex justify-between items-center">
+                <span class="text-text-gray text-lg">核心优势</span>
+                <span class="text-white text-lg font-medium">高加速 · 秒验证 · 强防御</span>
+            </div>
+            <div class="flex justify-between items-center">
+                <span class="text-text-gray text-lg">当前时间</span>
+                <span id="dynamic-time" class="text-white text-lg font-medium">2025-12-08 21:23:48</span>
+            </div>
+            <div class="flex justify-between items-center">
+                <span class="text-text-gray text-lg">端口状态</span>
+                <span id="port-status" class="text-neon-green text-lg font-medium text-glow">验证通道 稳定畅通</span>
+            </div>
+            <div class="flex justify-between items-center">
+                <span class="text-text-gray text-lg">响应延迟</span>
+                <span id="delay-time" class="text-neon-green text-lg font-medium text-glow">⚡️11ms</span>
+            </div>
+        </div>
+
+        <!-- 端口详情 -->
+        <div class="px-6 py-3 border-y border-slate-700/50 bg-slate-800/30">
+            <h3 class="text-neon-purple text-xl font-semibold mb-2 text-glow">端口详情</h3>
+            <div class="space-y-3">
+                <div class="flex justify-between items-center">
+                    <span class="text-text-gray text-lg">加密协议</span>
+                    <span class="text-white text-lg">TLS 1.3 双重加密</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="text-text-gray text-lg">验证节点</span>
+                    <div class="flex items-center gap-2">
+                        <span id="node-text" class="text-white text-lg">🇨🇳高防湖北十堰·GN2 </span>
+                        <span class="px-2 py-0.5 bg-neon-green/20 text-neon-green text-xs rounded">最优选择</span>
+                    </div>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="text-text-gray text-lg">群聊：</span>
+                    <span id="service-time" class="text-white text-lg">1078475933</span>
+       
